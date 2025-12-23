@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan's Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>My Habit Tracker</h1>
+
+    <div class="controls-container">
+        <div class="control-group">
+            <label>Select Month:</label>
+            <input type="month" id="monthPicker" class="custom-select">
+        </div>
+
+        <div class="control-group">
+            <label>View Mode:</label>
+            <select id="viewSelector" class="custom-select">
+                <option value="full">Full Month</option>
+                <option value="w1">Week 1 (Days 1-7)</option>
+                <option value="w2">Week 2 (Days 8-14)</option>
+                <option value="w3">Week 3 (Days 15-21)</option>
+                <option value="w4">Week 4 (Days 22-End)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <h3 id="gridTitle">Habits</h3>
+        </div>
+
+        <div class="habit-grid-container">
+            <div id="habitGrid" class="habit-grid"></div>
+        </div>
+        
+        <button class="add-habit-btn" id="addHabitBtn">+ Add a new habit</button>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <h3>Monthly Performance</h3>
+        </div>
+
+        <div class="analytics-container">
+            <div class="chart-card">
+                <div class="goal-setter">
+                    <label for="goalInput">Goal:</label>
+                    <input type="number" id="goalInput" class="goal-input" value="80" min="1" max="100">
+                    <span>%</span>
+                </div>
+
+                <div class="circular-chart-wrapper">
+                    <canvas id="circularChart"></canvas>
+                    <div class="circular-center-text">
+                        <h2 id="totalProgressPercent">0%</h2>
+                        <p>Total completed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card" style="flex: 2;">
+                 <div class="line-chart-wrapper">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-footer">
+        Created By Aryan
+    </div>
+
+</div> <script src="script.js"></script>
+</body>
+</html>

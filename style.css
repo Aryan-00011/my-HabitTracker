@@ -1,0 +1,161 @@
+:root {
+    --bg-main: #191919;
+    --bg-secondary: #262626;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent-blue: #337ea9;
+    --accent-blue-dim: #337ea940;
+    --border-color: #363636;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1, h2, h3 { font-weight: 600; margin-top: 0; }
+
+/* ============ CONTROLS STYLING ============ */
+.controls-container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    background-color: var(--bg-secondary);
+    padding: 15px;
+    border-radius: 8px;
+    align-items: center;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.control-group label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.custom-select {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* ============ HABIT GRID STYLES ============ */
+.section { margin-bottom: 40px; }
+
+.habit-grid-container {
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.habit-grid {
+    display: grid;
+    /* Columns set dynamically via JS */
+    gap: 8px;
+    align-items: center;
+}
+
+.grid-header {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+.grid-header.habit-name-header { text-align: left; }
+
+.habit-name {
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+}
+
+/* Checkbox Styling */
+.checkbox-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.custom-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--text-secondary);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.custom-checkbox.checked {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.custom-checkbox::after {
+    content: '✔';
+    font-size: 14px;
+    color: white;
+    display: none;
+}
+
+.custom-checkbox.checked::after { display: block; }
+
+.habit-progress-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+.add-habit-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 10px 0;
+    font-size: 0.9rem;
+}
+.add-habit-btn:hover { color: var(--text-primary); }
+
+/* ============ ANALYTICS ============ */
+.analytics-container { display: flex; gap: 20px; flex-wrap: wrap; }
+.chart-card { background-color: var(--bg-secondary); padding: 20px; border-radius: 12px; flex: 1; min-width: 300px; }
+.goal-setter { margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.goal-input { background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-primary); padding: 5px 10px; border-radius: 4px; width: 60px; }
+.circular-chart-wrapper { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+.circular-center-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+.circular-center-text h2 { margin: 0; font-size: 2rem; color: var(--accent-blue); }
+.circular-center-text p { margin: 0; font-size: 0.8rem; color: var(--text-secondary); }
+.line-chart-wrapper { height: 300px; }
+
+/* ============ FOOTER STYLES ============ */
+.app-footer {
+    text-align: right;
+    margin-top: 60px;
+    margin-bottom: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
